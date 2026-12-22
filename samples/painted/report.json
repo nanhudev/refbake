@@ -1,0 +1,106 @@
+{
+  "format": "refbake/1",
+  "provider": "TripoSR",
+  "matte": "vision",
+  "camera": {
+    "origin": [
+      0.01813262701034546,
+      0.04830223321914673,
+      0.0118599534034729
+    ],
+    "unit": 0.7052837610244751,
+    "rotation": [
+      [
+        1.0,
+        -0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.9981347918510437,
+        0.061048541218042374
+      ],
+      [
+        -0.0,
+        -0.061048541218042374,
+        0.9981347918510437
+      ]
+    ],
+    "scale": 0.8459391593933105,
+    "offset": [
+      0.5199344754219055,
+      0.4439682364463806
+    ],
+    "perspective": 0.55,
+    "angles": [
+      0.0,
+      -3.5,
+      0.0
+    ]
+  },
+  "fit": {
+    "initial_iou": 0.9743117463591935,
+    "fit_resolution": 320,
+    "accepted_steps": 6,
+    "guard": {
+      "limited_vertices": 223,
+      "collision_steps": 1,
+      "fallback": false
+    },
+    "final_iou": 0.9953162172878668,
+    "max_displacement_fraction": 0.018968114629387856,
+    "low_match": false
+  },
+  "bake": {
+    "atlas": 1024,
+    "covered_texels": 430364,
+    "photo_weight": 0.35344581996343816
+  },
+  "reference_view": {
+    "size": 512,
+    "input": {
+      "source_iou": 0.9736652893750419,
+      "source_mae_8bit": 32.24695546529925
+    },
+    "refined": {
+      "source_iou": 0.9933779956111095,
+      "source_mae_8bit": 5.479509772560576
+    }
+  },
+  "triangles": 17930,
+  "bytes": {
+    "refined": 1775612,
+    "naive": 2086888,
+    "coverage": 883564,
+    "base": 1548664,
+    "input": 359608
+  },
+  "elapsed_s": 12.93,
+  "options": {
+    "size": 1024,
+    "shape": 1.0,
+    "detail": 1.0,
+    "view": "auto",
+    "mask": "auto",
+    "resolution": 144,
+    "faces": 18000,
+    "compare": true,
+    "angles": null
+  },
+  "stage_start_s": {
+    "reading": 0.0,
+    "segmentation": 0.029,
+    "infer": 1.668,
+    "matching": 6.461,
+    "fit": 6.567,
+    "atlas": 7.048,
+    "visibility": 11.613,
+    "bake": 11.893,
+    "packing": 12.437,
+    "verify": 12.725
+  },
+  "frame": [
+    891,
+    671
+  ]
+}
