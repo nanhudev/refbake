@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#131516" />
+    <meta
+      name="description"
+      content="Align a photo to a GLB mesh, tighten its silhouette, and bake detail onto camera-visible surfaces."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <link
+      rel="preload"
+      as="font"
+      href="./inter.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>RefBake</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img src="mark.svg" alt="" /><b>RefBake</b></a>
+      <span class="status" id="status"></span>
+      <div class="spacer"></div>
+      <nav class="row">
+        <a
+          class="glyph"
+          href="https://github.com/nanhudev/refbake"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-tip="openSource"
+          data-i="Github"
+        ></a>
+        <button
+          class="glyph"
+          id="help"
+          data-i="CircleHelp"
+          data-tip="help"
+        ></button>
+        <button id="language" data-t="language"></button>
+        <span class="divider"></span>
+        <a id="download" class="action" download data-tip="exportHint"
+          ><i data-i="Download"></i><span data-t="saveGLB"></span
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <aside>
+        <section id="localArea" hidden>
+          <form id="job">
+            <fieldset>
+              <div class="row between">
+                <h2 data-t="newPhoto"></h2>
+                <button
+                  type="button"
+                  class="quiet glyph"
+                  id="settings"
+                  data-i="SlidersHorizontal"
+                  data-tip="settings"
+                  aria-expanded="false"
+                ></button>
+              </div>
+              <input
+                type="file"
+                id="photo"
+                name="photo"
+                accept=".png,.jpeg,.jpg,.webp,.heic,.heif"
+                hidden
+              />
+              <input type="file" id="model" name="model" accept=".glb" hidden />
+              <input
+                type="file"
+                id="alpha"
+                name="alpha"
+                accept=".png,.jpeg,.jpg,.webp"
+                hidden
+              />
+              <button type="button" id="drop">
+                <i data-i="ImagePlus"></i><img id="tiny" alt="" hidden />
+                <strong data-t="dropTitle" id="filename"></strong
+                ><small>JPG · PNG · WebP · HEIC</small>
+              </button>
+              <div class="row chooser">
+                <button type="button" id="pickMesh" data-tip="meshNote">
+                  <i data-i="Box"></i><span data-t="meshCTA"></span
+                  ><i data-i="Plus"></i>
+                </button>
+                <button
+                  type="button"
+                  class="glyph"
+                  id="removeMesh"
+                  data-tip="removeMesh"
+                  data-i="X"
+                  hidden
+                ></button>
+              </div>
+              <div id="options" hidden>
+                <label
+                  ><span data-t="texture"></span
+                  ><select name="size">
+                    <option>512</option>
+                    <option>768</option>
+                    <option selected>1024</option>
+                    <option>1536</option>
+                    <option>2048</option>
+                  </select></label
+                >
+                <label
+                  ><span data-t="cutout"></span
+                  ><select name="mask">
+                    <option value="auto" data-t="automatic"></option>
+                    <option value="border" data-t="background"></option>
+                    <option value="full" data-t="noCut"></option></select
+                ></label>
+                <label
+                  ><span data-t="pose"></span
+                  ><select name="view">
+                    <option value="auto" data-t="automatic"></option>
+                    <option value="front" data-t="front"></option></select
+                ></label>
+                <label data-tip="shapeHint"
+                  ><span data-t="keepShape"></span
+                  ><input name="keep" type="checkbox" value="true"
+                /></label>
+                <div class="row chooser">
+                  <button type="button" id="pickAlpha" data-tip="maskTip">
+                    <i data-i="Layers"></i><span data-t="chooseMask"></span
+                    ><i data-i="Plus"></i>
+                  </button>
+                  <button
+                    type="button"
+                    id="removeAlpha"
+                    class="glyph"
+                    data-tip="reset"
+                    data-i="X"
+                    hidden
+                  ></button>
+                </div>
+              </div>
+              <button id="build" type="submit" class="action" disabled>
+                <i data-i="Boxes"></i><span data-t="generate"></span
+                ><i data-i="ArrowRight"></i>
+              </button>
+            </fieldset>
+            <div class="fine" id="formNote"></div>
+            <div id="progress" hidden role="status">
+              <span></span><progress></progress>
+            </div>
+            <p class="error" role="alert" id="jobError" hidden></p>
+          </form>
+        </section>
+        <section id="gallery">
+          <div class="row between">
+            <h2 data-t="samples"></h2>
+            <span class="mono" id="counter"></span>
+          </div>
+          <div id="samples" class="row"></div>
+          <button id="last" hidden>
+            <i data-i="Box"></i><span data-t="result"></span
+            ><i data-i="ArrowUpRight"></i>
+          </button>
+        </section>
+        <section id="details">
+          <div class="row between">
+            <h2 data-t="details"></h2>
+            <a id="report" download data-tip="saveReport"
+              ><i data-i="FileDown"></i><span>JSON</span></a
+            >
+          </div>
+          <dl>
+            <div>
+              <dt data-t="triangles"></dt>
+              <dd id="triangles">—</dd>
+            </div>
+            <div>
+              <dt data-t="texture"></dt>
+              <dd id="texture">—</dd>
+            </div>
+            <div data-tip="silhouetteInfo">
+              <dt>
+                <span data-t="silhouette"></span> IoU<i data-i="Info"></i>
+              </dt>
+              <dd id="iou">—</dd>
+            </div>
+          </dl>
+          <p
+            class="notice"
+            role="status"
+            id="warning"
+            data-t="lowMatch"
+            hidden
+          ></p>
+          <div class="row links">
+            <a id="input" download
+              ><i data-i="Download"></i><span data-t="downloadInput"></span
+            ></a>
+            <a id="origin" target="_blank" rel="noopener noreferrer"
+              ><span data-t="dataSource"></span><i data-i="ArrowUpRight"></i
+            ></a>
+          </div>
+        </section>
+        <section id="publicArea" hidden>
+          <i data-i="ScanLine"></i>
+          <h2 data-t="own"></h2>
+          <p class="muted" data-t="demoHint"></p>
+          <button id="localRun" class="action">
+            <i data-i="Terminal"></i><span data-t="takeHome"></span
+            ><i data-i="ArrowRight"></i>
+          </button>
+        </section>
+      </aside>
+      <article>
+        <div class="stageHeader row between">
+          <h1 id="object"></h1>
+          <div class="row switch" id="modes">
+            <button data-mode="compare">
+              <i data-i="SplitSquareHorizontal"></i
+              ><span data-t="compare"></span>
+            </button>
+            <button data-mode="refined">
+              <i data-i="Box"></i><span data-t="refined"></span>
+            </button>
+            <button data-mode="coverage">
+              <i data-i="Scan"></i><span data-t="coverage"></span>
+            </button>
+            <button data-mode="photo">
+              <i data-i="Image"></i><span data-t="photo"></span>
+            </button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div id="art">
+            <canvas aria-label="3D" id="viewport"></canvas>
+            <img id="photograph" alt="" hidden />
+            <div id="fallback" hidden>
+              <img alt="" id="stillRight" /><img alt="" id="stillLeft" />
+            </div>
+          </div>
+          <div id="badges">
+            <div class="badge left">
+              <span class="dot"></span><span id="leftLabel" data-t="base"></span
+              ><i data-i="ChevronDown"></i>
+              <select id="versus" data-tip="compareMode">
+                <option value="compare" data-t="base"></option>
+                <option value="naive" data-t="naive"></option>
+              </select>
+            </div>
+            <div class="badge right"><span class="dot"></span>RefBake</div>
+          </div>
+          <div
+            id="handle"
+            tabindex="0"
+            role="slider"
+            data-tip="moveDivider"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <span><i data-i="ChevronsLeftRight"></i></span>
+          </div>
+          <div id="spinner" role="status">
+            <span class="loader"></span><span data-t="opening"></span>
+          </div>
+          <div id="nav" class="row">
+            <button
+              class="glyph"
+              id="home"
+              data-i="ScanLine"
+              data-tip="resetView"
+            ></button>
+            <button
+              class="glyph"
+              id="spin"
+              data-i="Play"
+              data-tip="spin"
+            ></button>
+            <button
+              class="glyph"
+              id="back"
+              data-i="Rotate3d"
+              data-tip="viewBack"
+            ></button>
+            <span class="divider"></span>
+            <button
+              class="glyph"
+              data-material="texture"
+              data-i="Box"
+              data-tip="texture"
+            ></button>
+            <button
+              class="glyph"
+              data-material="clay"
+              data-i="Eclipse"
+              data-tip="clay"
+            ></button>
+            <button
+              class="glyph"
+              data-material="wire"
+              data-i="Triangle"
+              data-tip="wire"
+            ></button>
+          </div>
+        </div>
+        <footer class="row between">
+          <div class="row">
+            <i data-i="Mouse"></i><span id="hint" data-t="controlTip"></span>
+          </div>
+          <button
+            class="glyph"
+            id="expand"
+            data-i="Maximize"
+            data-tip="openFull"
+          ></button>
+        </footer>
+      </article>
+    </main>
+    <dialog id="guide">
+      <div class="row between">
+        <h2 data-t="helpTitle"></h2>
+        <button class="glyph" id="close" data-tip="close" data-i="X"></button>
+      </div>
+      <p data-t="line"></p>
+      <p class="muted" data-t="controlTip"></p>
+      <p class="muted" data-t="limitText"></p>
+      <p class="muted" data-t="compareNote"></p>
+      <div id="setup" hidden>
+        <h3 data-t="takeHome"></h3>
+        <p class="muted" data-t="sampleOnlyNote"></p>
+        <pre><code>git clone https://github.com/nanhudev/refbake.git
+cd refbake
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install '.[studio,photo]'
+refbake setup --weights
+refbake studio</code></pre>
+      </div>
+      <div class="row between">
+        <a
+          class="action"
+          href="https://github.com/nanhudev/refbake#readme"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><i data-i="Github"></i><span data-t="readGuide"></span
+          ><i data-i="ArrowUpRight"></i
+        ></a>
+        <a
+          class="quiet"
+          href="./NOTICES.txt"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-t="license"
+        ></a>
+      </div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

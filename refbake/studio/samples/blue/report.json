@@ -1,0 +1,106 @@
+{
+  "format": "refbake/1",
+  "provider": "TripoSR",
+  "matte": "vision",
+  "camera": {
+    "origin": [
+      0.0002232193946838379,
+      -0.005172267556190491,
+      -0.034876078367233276
+    ],
+    "unit": 0.9208216667175293,
+    "rotation": [
+      [
+        0.9990482330322266,
+        0.0,
+        0.04361938685178757
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -0.04361938685178757,
+        0.0,
+        0.9990482330322266
+      ]
+    ],
+    "scale": 0.8342081308364868,
+    "offset": [
+      0.4983240067958832,
+      0.5020700693130493
+    ],
+    "perspective": 0.33,
+    "angles": [
+      -2.5,
+      0.0,
+      0.0
+    ]
+  },
+  "fit": {
+    "initial_iou": 0.9647027364292717,
+    "fit_resolution": 320,
+    "accepted_steps": 6,
+    "guard": {
+      "limited_vertices": 110,
+      "collision_steps": 3,
+      "fallback": false
+    },
+    "final_iou": 0.9958966496821031,
+    "max_displacement_fraction": 0.010310227051377296,
+    "low_match": false
+  },
+  "bake": {
+    "atlas": 1024,
+    "covered_texels": 459002,
+    "photo_weight": 0.33602520933951247
+  },
+  "reference_view": {
+    "size": 512,
+    "input": {
+      "source_iou": 0.9613006322517891,
+      "source_mae_8bit": 46.63065481973468
+    },
+    "refined": {
+      "source_iou": 0.9894605561313214,
+      "source_mae_8bit": 4.0865438401253
+    }
+  },
+  "triangles": 17950,
+  "bytes": {
+    "refined": 1699652,
+    "naive": 1971760,
+    "coverage": 839800,
+    "base": 1499396,
+    "input": 360048
+  },
+  "elapsed_s": 8.516,
+  "options": {
+    "size": 1024,
+    "shape": 1.0,
+    "detail": 1.0,
+    "view": "auto",
+    "mask": "auto",
+    "resolution": 144,
+    "faces": 18000,
+    "compare": true,
+    "angles": null
+  },
+  "stage_start_s": {
+    "reading": 0.001,
+    "segmentation": 0.166,
+    "infer": 1.128,
+    "matching": 5.572,
+    "fit": 5.631,
+    "atlas": 5.978,
+    "visibility": 7.7,
+    "bake": 7.841,
+    "packing": 8.215,
+    "verify": 8.41
+  },
+  "frame": [
+    477,
+    891
+  ]
+}

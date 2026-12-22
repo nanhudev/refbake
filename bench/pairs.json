@@ -1,0 +1,54 @@
+[
+  {
+    "pair_id": "met-452500-azimuth",
+    "object_id": "met-452500",
+    "input": "casket-1973.90-input-front-left.jpg",
+    "target": "casket-1973.90-target-front.jpg",
+    "input_view": "front_left",
+    "target_view": "front",
+    "primary_change": "azimuth",
+    "estimated_view_separation_deg": 35,
+    "estimation_method": "box_corner_fit",
+    "camera_calibrated": false,
+    "previous_pack_input": true
+  },
+  {
+    "pair_id": "met-452500-elevation",
+    "object_id": "met-452500",
+    "input": "casket-1973.90-target-front.jpg",
+    "target": "casket-1973.90-target-high-front.jpg",
+    "input_view": "front",
+    "target_view": "high_front",
+    "primary_change": "elevation",
+    "estimated_view_separation_deg": 39,
+    "estimation_method": "box_corner_fit",
+    "camera_calibrated": false,
+    "previous_pack_input": false
+  },
+  {
+    "pair_id": "cma-96103-azimuth",
+    "object_id": "cma-96103",
+    "input": "saddle-1916.1846-input-oblique.jpg",
+    "target": "saddle-1916.1846-target-front.jpg",
+    "input_view": "oblique",
+    "target_view": "front",
+    "primary_change": "azimuth",
+    "estimated_view_separation_deg": 40,
+    "estimation_method": "landmark_fit",
+    "camera_calibrated": false,
+    "previous_pack_input": true
+  },
+  {
+    "pair_id": "cma-101636-azimuth",
+    "object_id": "cma-101636",
+    "input": "oxhorn-1920.37-input-front.jpg",
+    "target": "oxhorn-1920.37-target-front-left.jpg",
+    "input_view": "front",
+    "target_view": "front_left",
+    "primary_change": "azimuth",
+    "estimated_view_separation_deg": 18,
+    "estimation_method": "box_corner_fit",
+    "camera_calibrated": false,
+    "previous_pack_input": false
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "format": "refbake/1",
+  "provider": "TripoSR",
+  "matte": "vision",
+  "camera": {
+    "origin": [
+      -0.0007694065570831299,
+      -0.0006759762763977051,
+      0.005927056074142456
+    ],
+    "unit": 1.0241557359695435,
+    "rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "scale": 0.8776508569717407,
+    "offset": [
+      0.50048828125,
+      0.49951171875
+    ],
+    "perspective": 0.0,
+    "angles": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "fit": {
+    "initial_iou": 0.9828818480584538,
+    "fit_resolution": 320,
+    "accepted_steps": 6,
+    "guard": {
+      "limited_vertices": 13,
+      "collision_steps": 0,
+      "fallback": false
+    },
+    "final_iou": 0.9987352917633875,
+    "max_displacement_fraction": 0.01151636429131031,
+    "low_match": false
+  },
+  "bake": {
+    "atlas": 1024,
+    "covered_texels": 524201,
+    "photo_weight": 0.25781517499779594
+  },
+  "reference_view": {
+    "size": 512,
+    "input": {
+      "source_iou": 0.9825470904547975,
+      "source_mae_8bit": 41.12077340004169
+    },
+    "refined": {
+      "source_iou": 0.9963168507200869,
+      "source_mae_8bit": 6.357200333541797
+    }
+  },
+  "triangles": 17942,
+  "bytes": {
+    "refined": 1418884,
+    "naive": 2010520,
+    "coverage": 703756,
+    "base": 1215976,
+    "input": 359580
+  },
+  "elapsed_s": 10.786,
+  "options": {
+    "size": 1024,
+    "shape": 1.0,
+    "detail": 1.0,
+    "view": "auto",
+    "mask": "auto",
+    "resolution": 144,
+    "faces": 18000,
+    "compare": true,
+    "angles": null
+  },
+  "stage_start_s": {
+    "reading": 0.0,
+    "segmentation": 0.191,
+    "infer": 1.439,
+    "matching": 6.159,
+    "fit": 6.229,
+    "atlas": 6.843,
+    "visibility": 9.282,
+    "bake": 9.746,
+    "packing": 10.214,
+    "verify": 10.442
+  },
+  "frame": [
+    883,
+    890
+  ]
+}
